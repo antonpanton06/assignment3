@@ -1,24 +1,18 @@
 import javax.swing.*;
-import javax.swing.event.ChangeEvent;
-import javax.swing.event.ChangeListener;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
-/**
- * This class represents the full view of the MVC pattern of your car simulator.
- * It initializes with being center on the screen and attaching its controller in its state.
- * It communicates with the Controller by calling its methods when an action fires in
- * its components.
- * TODO: Write more actionListeners and wire the rest of the buttons
- **/
+// TODO, look at the code.
+//  I tried to help with the template as much as possible but make sure nothing is missing.
+//  Work towards the UML's design.
 
-public class CarView extends JFrame {
+public class CarView extends JFrame implements ModelListener {
     public static final int X = 800;
     public static final int Y = 800;
 
-    // The controller member
-    CarController carC;
+    public CarView(String title, CarModel model) {
+        // TODO: store model / pass it to DrawPanel
+        initComponents(title);
+    }
 
     DrawPanel drawPanel = new DrawPanel(X, Y-240);
 
@@ -39,14 +33,7 @@ public class CarView extends JFrame {
     JButton startButton = new JButton("Start all cars");
     JButton stopButton = new JButton("Stop all cars");
 
-    // Constructor
-    public CarView(String framename, CarController cc) {
-        this.carC = cc;
-        initComponents(framename);
-    }
-
     // Sets everything in place and fits everything
-    // TODO: Take a good look and make sure you understand (roughly) how these methods and components work
     private void initComponents(String title) {
         this.setTitle(title);
         this.setPreferredSize(new Dimension(X,Y));
@@ -93,39 +80,6 @@ public class CarView extends JFrame {
         stopButton.setPreferredSize(new Dimension(X/5-15,200));
         this.add(stopButton);
 
-        // This actionListener is for the gas button only
-        // TODO: Create more for each component as necessary
-        gasButton.addActionListener(e -> {
-            carC.gas(gasAmount);
-        });
-
-        brakeButton.addActionListener( e -> {
-            carC.brake(gasAmount);
-        });
-
-        leftButton.addActionListener(e ->
-                carC.turnLeft()
-        );
-
-        rightButton.addActionListener(e ->
-                carC.turnRight()
-        );
-
-        startButton.addActionListener(e ->
-                carC.startEngine());
-
-        stopButton.addActionListener(e ->
-                carC.stopEngine()
-                );
-
-        turboOnButton.addActionListener(e ->
-                carC.turboOn()
-                );
-
-        turboOffButton.addActionListener(e ->
-                carC.turboOff()
-                );
-
         // Make the panel layout more compact
         this.pack();
 
@@ -137,5 +91,10 @@ public class CarView extends JFrame {
         this.setVisible(true);
         // Make sure the frame exits when "x" is pressed
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    }
+
+    @Override
+    public void onModelUpdated() {
+        // TODO: repaint the drawPanel
     }
 }

@@ -1,15 +1,4 @@
 import java.awt.*;
-/*
-Car as superclass and the different models as subclasses (inheritance)
-
-The Open-Closed Principle (OCP) states:
-Software entities should be open for extension but closed for modification.
-
-In the original structure, if you wanted to add another car model,
-you might end up copying methods and attributes from existing classes.
-
-With the new structure, you can simply create another subclass such as BMW for example.
- */
 
 public abstract class Car implements Movable {
 
@@ -108,6 +97,10 @@ public abstract class Car implements Movable {
     @Override
     public void turnRight() {
         direction = Direction.values()[(direction.ordinal() + 1) % 4];
+    }
+
+    public void turnAround() {
+        direction = Direction.values()[(direction.ordinal() + 2) % 4];
     }
 
     public void gas(double amount) {

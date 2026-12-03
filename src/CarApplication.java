@@ -1,15 +1,9 @@
-import javax.swing.*;
-
 void main() {
-    // Instance of this class
-    CarController cc = new CarController();
-
-    cc.cars.add(new Volvo240(0,0));
-    cc.cars.add(new Saab95(200, 0));
-
-    // Start a new view and send a reference to the controller
-    cc.frame = new CarView("CarSim 1.0", cc);
-    cc.frame.drawPanel.addCar("pics/Volvo240.jpg");
-    cc.frame.drawPanel.addCar("pics/Saab95.jpg");
-    cc.startTimer();
+    // TODO: wire the application together (see UML):
+    // 1. Create the model: new CarModel(width, height, carSize)
+    //    width/height must match the DrawPanel size (800 x 560), carSize = 100
+    // 2. Add the cars to the model: model.addCar(new Volvo240(0, 0)), model.addCar(new Saab95(200, 0))
+    // 3. Create the view: new CarView("CarSim 1.0", model)
+    // 4. Create the controller: new CarController(model, view)
+    // 5. Start the timer: controller.startTimer()
 }

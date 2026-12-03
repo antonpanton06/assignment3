@@ -1,13 +1,8 @@
 import java.awt.*;
 
-public class Saab95 extends Car {
+public class Saab95 extends Car implements Turbo {
 
     private boolean turboOn;
-
-    public Saab95(int nrDoors, double enginePower, double currentSpeed, Color color, String modelName, double x, double y) {
-        super(nrDoors, enginePower, currentSpeed, color, modelName, x, y);
-        this.turboOn = false;
-    }
 
     public Saab95() {
         super(2, 125, 0, Color.red, "Saab95", 200, 0);
