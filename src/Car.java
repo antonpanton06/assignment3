@@ -56,6 +56,9 @@ public abstract class Car implements Movable {
     }
 
     public void startEngine() {
+        if(engineOn) {
+            return;
+        }
         currentSpeed = 0.1;
         engineOn = true;
     }

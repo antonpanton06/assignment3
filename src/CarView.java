@@ -1,5 +1,4 @@
 import javax.swing.*;
-import javax.swing.plaf.BorderUIResource;
 import java.awt.*;
 import java.awt.event.ActionListener;
 
@@ -23,11 +22,14 @@ public class CarView extends JFrame implements ModelListener {
     private final JButton brakeButton = new JButton("Brake");
     private final JButton leftButton = new JButton("← Turn left ←");
     private final JButton rightButton = new JButton("→ Turn right →");
-    private final JButton turboOnButton = new JButton("Saab Turbo on");
-    private final JButton turboOffButton = new JButton("Saab Turbo off");
+    private final JButton turboOnButton = new JButton("Turbo on");
+    private final JButton turboOffButton = new JButton("Turbo off");
 
     private final JButton startButton = new JButton("Start all cars");
     private final JButton stopButton = new JButton("Stop all cars");
+    private final JButton addCarButton = new JButton("Add car");
+    private final JButton removeCarButton = new JButton("Remove car");
+
 
     public CarView(String title, CarModel model) {
         // DrawPanel reads car positions straight from the model
@@ -66,6 +68,8 @@ public class CarView extends JFrame implements ModelListener {
         controlPanel.add(turboOffButton, 3);
         controlPanel.add(leftButton, 4);
         controlPanel.add(rightButton, 5);
+        controlPanel.add(addCarButton, 6);
+        controlPanel.add(removeCarButton, 7);
         controlPanel.setPreferredSize(new Dimension((X/2)+4, 200));
         this.add(controlPanel);
         controlPanel.setBackground(Color.CYAN);
@@ -119,14 +123,14 @@ public class CarView extends JFrame implements ModelListener {
         turboOffButton.addActionListener(off);
     }
 
+    public void addRemoveListeners(ActionListener add, ActionListener remove) {
+        addCarButton.addActionListener(add);
+        removeCarButton.addActionListener(remove);
+    }
+
     // Current spinner value (0-100). The controller scales it.
     public int getGasAmount() {
         return (int) gasSpinner.getValue();
-    }
-
-    public void addControlPanel(JComponent panel) {
-        controlPanel.add(panel);
-        pack();
     }
 
     // Model changed -> redraw the cars

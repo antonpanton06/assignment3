@@ -1,19 +1,17 @@
-import javax.swing.*;
-import java.awt.*;
-
 public class AddRemoveController {
-    private final JPanel panel = new JPanel(new GridLayout(2, 1));
 
-    AddRemoveController(CarModel model) {
-        JButton addButton = new JButton("Add car");
-        panel.add(addButton);
-        JButton removeButton = new JButton("Remove car");
-        panel.add(removeButton);
+    private final CarModel model;
+    private final CarView view;
 
-        addButton.addActionListener(e -> model.addCar(CarFactory.createRandomCar()));
-        removeButton.addActionListener(e -> model.removeCar());
+    public AddRemoveController(CarModel model, CarView view) {
+        this.model = model;
+        this.view = view;
+        connectButtons();
     }
 
-    JComponent getPanel() { return panel; }
+    private void connectButtons() {
+        view.addRemoveListeners(
+                e -> model.addCar(CarFactory.createRandomCar()),
+                e -> model.removeCar());
+    }
 }
-

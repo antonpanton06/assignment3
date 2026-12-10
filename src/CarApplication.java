@@ -6,14 +6,13 @@ public class CarApplication {
 
     void main() {
         CarModel model = new CarModel(WORLD_WIDTH, WORLD_HEIGHT, CAR_WIDTH, CAR_HEIGHT);
-        model.addCar(new Volvo240(0, 0));
-        model.addCar(new Saab95(200, 0));
+        model.addCar(CarFactory.createVolvo240());
+        model.addCar(CarFactory.createSaab95());
 
         CarView view = new CarView("CarSim 1.0", model);
         CarController controller = new CarController(model, view);
 
-        AddRemoveController addRemove = new AddRemoveController(model);
-        view.addControlPanel(addRemove.getPanel());
+        new AddRemoveController(model, view);
 
         controller.startTimer();
     }

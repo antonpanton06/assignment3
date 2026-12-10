@@ -110,33 +110,25 @@ public class CarModel {
         boolean pastTop = car.getY() > maxY;
         boolean goingUp = car.getDirection() == Car.Direction.NORTH;
         if (pastTop && goingUp) {
-            car.stopEngine();
             car.turnAround();
-            car.startEngine(); // turn around and go the other way
         }
 
         boolean pastBottom = car.getY() < 0;
         boolean goingDown = car.getDirection() == Car.Direction.SOUTH;
         if (pastBottom && goingDown) {
-            car.stopEngine();
             car.turnAround();
-            car.startEngine(); // turn around and go the other way
         }
 
         boolean pastLeft = car.getX() < 0;
         boolean goingLeft = car.getDirection() == Car.Direction.WEST;
         if (pastLeft && goingLeft) {
-            car.stopEngine();
             car.turnAround();
-            car.startEngine(); // turn around and go the other way
         }
 
         boolean pastRight = car.getX() > maxX;
         boolean goingRight = car.getDirection() == Car.Direction.EAST;
         if (pastRight && goingRight) {
-            car.stopEngine();
             car.turnAround();
-            car.startEngine(); // turn around and go the other way
         }
     }
 
