@@ -7,13 +7,13 @@ public class AddRemoveController {
     AddRemoveController(CarModel model) {
         JButton addButton = new JButton("Add car");
         panel.add(addButton);
-            JButton removeButton = new JButton("Remove car");
-            panel.add(removeButton);
+        JButton removeButton = new JButton("Remove car");
+        panel.add(removeButton);
 
-            addButton.addActionListener(e -> model.addCar(CarFactory.createRandomCar()));
-            removeButton.addActionListener(e -> model.removeCar());
-        }
-
-        JComponent getPanel() { return panel; }
+        addButton.addActionListener(e -> model.addCar(CarFactory.createRandomCar()));
+        removeButton.addActionListener(e -> model.removeCar());
     }
+
+    JComponent getPanel() { return panel; }
 }
+
