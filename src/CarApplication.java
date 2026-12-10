@@ -1,9 +1,16 @@
-void main() {
-    // TODO: wire the application together (see UML):
-    // 1. Create the model: new CarModel(width, height, carSize)
-    //    width/height must match the DrawPanel size (800 x 560), carSize = 100
-    // 2. Add the cars to the model: model.addCar(new Volvo240(0, 0)), model.addCar(new Saab95(200, 0))
-    // 3. Create the view: new CarView("CarSim 1.0", model)
-    // 4. Create the controller: new CarController(model, view)
-    // 5. Start the timer: controller.startTimer()
+public class CarApplication {
+    private static final int WORLD_WIDTH = 800;
+    private static final int WORLD_HEIGHT = 560;
+    private static final int CAR_SIZE = 100;
+
+    void main() {
+        CarModel model = new CarModel(WORLD_WIDTH, WORLD_HEIGHT, CAR_SIZE);
+        model.addCar(new Volvo240(0, 0));
+        model.addCar(new Saab95(200, 0));
+
+        CarView view = new CarView("CarSim 1.0", model);
+        CarController controller = new CarController(model, view);
+        controller.startTimer();
+    }
 }
+

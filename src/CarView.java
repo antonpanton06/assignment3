@@ -1,37 +1,40 @@
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionListener;
 
-// TODO, look at the code.
-//  I tried to help with the template as much as possible but make sure nothing is missing.
-//  Work towards the UML's design.
+// VIEW: only shows the model and exposes the buttons.
+// No car logic here, the controller decides what a click does.
+// Observer listens to CarModel and repaints when the model changes.
 
 public class CarView extends JFrame implements ModelListener {
     public static final int X = 800;
     public static final int Y = 800;
 
+    private final DrawPanel drawPanel;
+
+    private final JPanel controlPanel = new JPanel();
+
+    private final JPanel gasPanel = new JPanel();
+    private JSpinner gasSpinner;
+    private final JLabel gasLabel = new JLabel("Amount of gas");
+
+    private final JButton gasButton = new JButton("Gas");
+    private final JButton brakeButton = new JButton("Brake");
+    private final JButton leftButton = new JButton("← Turn left ←");
+    private final JButton rightButton = new JButton("→ Turn right →");
+    private final JButton turboOnButton = new JButton("Saab Turbo on");
+    private final JButton turboOffButton = new JButton("Saab Turbo off");
+
+    private final JButton startButton = new JButton("Start all cars");
+    private final JButton stopButton = new JButton("Stop all cars");
+
     public CarView(String title, CarModel model) {
-        // TODO: store model / pass it to DrawPanel
+        // DrawPanel reads car positions straight from the model
+        drawPanel = new DrawPanel(X, Y - 240, model);
+        // Subscribe to the model (Observer pattern)
+        model.addListener(this);
         initComponents(title);
     }
-
-    DrawPanel drawPanel = new DrawPanel(X, Y-240);
-
-    JPanel controlPanel = new JPanel();
-
-    JPanel gasPanel = new JPanel();
-    JSpinner gasSpinner;
-    int gasAmount = 50;
-    JLabel gasLabel = new JLabel("Amount of gas");
-
-    JButton gasButton = new JButton("Gas");
-    JButton brakeButton = new JButton("Brake");
-    JButton leftButton = new JButton("← Turn left ←");
-    JButton rightButton = new JButton("→ Turn right →");
-    JButton turboOnButton = new JButton("Saab Turbo on");
-    JButton turboOffButton = new JButton("Saab Turbo off");
-
-    JButton startButton = new JButton("Start all cars");
-    JButton stopButton = new JButton("Stop all cars");
 
     // Sets everything in place and fits everything
     private void initComponents(String title) {
@@ -42,14 +45,11 @@ public class CarView extends JFrame implements ModelListener {
         this.add(drawPanel);
 
         SpinnerModel spinnerModel =
-                new SpinnerNumberModel(gasAmount, //initial value
+                new SpinnerNumberModel(50, //initial value
                         0, //min
                         100, //max
                         1);//step
         gasSpinner = new JSpinner(spinnerModel);
-        gasSpinner.addChangeListener(e -> {
-                gasAmount = (int) ((JSpinner)e.getSource()).getValue();
-        });
 
         gasPanel.setLayout(new BorderLayout());
         gasPanel.add(gasLabel, BorderLayout.PAGE_START);
@@ -93,8 +93,39 @@ public class CarView extends JFrame implements ModelListener {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
 
+    // --- Called by the controller to hook up actions to the buttons ---
+
+    public void addStartStopListeners(ActionListener start, ActionListener stop) {
+        startButton.addActionListener(start);
+        stopButton.addActionListener(stop);
+    }
+
+    public void addGasListener(ActionListener l) {
+        gasButton.addActionListener(l);
+    }
+
+    public void addBrakeListener(ActionListener l) {
+        brakeButton.addActionListener(l);
+    }
+
+    public void addTurnListeners(ActionListener left, ActionListener right) {
+        leftButton.addActionListener(left);
+        rightButton.addActionListener(right);
+    }
+
+    public void addTurboListeners(ActionListener on, ActionListener off) {
+        turboOnButton.addActionListener(on);
+        turboOffButton.addActionListener(off);
+    }
+
+    // Current spinner value (0-100). The controller scales it.
+    public int getGasAmount() {
+        return (int) gasSpinner.getValue();
+    }
+
+    // Model changed -> redraw the cars
     @Override
     public void onModelUpdated() {
-        // TODO: repaint the drawPanel
+        drawPanel.repaint();
     }
 }

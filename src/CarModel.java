@@ -34,16 +34,14 @@ public class CarModel {
     }
 
     public void gas(double amount) {
-        double gas = (amount) / 100;
         for (Car car : cars) {
-            car.gas(gas);
+            car.gas(amount);
         }
     }
 
     public void brake(double amount) {
-        double brake = (amount) / 100;
         for (Car car : cars) {
-            car.brake(brake);
+            car.brake(amount);
         }
     }
 
@@ -133,5 +131,4 @@ public class CarModel {
             l.onModelUpdated();   // e.g. CarView will repaint here
         }
     }
-
 }

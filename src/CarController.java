@@ -2,14 +2,18 @@ import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-// TODO, look this controller over and see whats missing add buttons down bellow
+
+/* Our controller has the switchboard operator role
+which turns external input (button clicks and timer ticks)
+into single calls on the model.
+Thus not containing any domain logic.
+ */
 
 public class CarController {
     // The delay (ms) corresponds to 20 updates/second (hz)
-    private static final int delay = 50;
-    // The timer is started with a listener (see below) that executes the statements
-    // each step between delays.
-    private Timer timer = new Timer(delay, new TimerListener());
+    private static final int DELAY = 50;
+    private static final double SPINNER_MAX = 100.0;
+    private final Timer timer = new Timer(DELAY, new TimerListener());
 
     private final CarModel model;
     private final CarView view;
@@ -17,23 +21,45 @@ public class CarController {
     public CarController(CarModel model, CarView view) {
         this.model = model;
         this.view = view;
+        connectButtons();
     }
 
     public void startTimer() {
         this.timer.start();
     }
 
-    /* Each step, the TimerListener moves all cars in the list and tells the
-     * view to update its images.
+    /* Fires every DELAY ms and each time it fires it tells
+    the model to update itself.
      */
+
     private class TimerListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
             model.update();
         }
     }
 
-    public void connectButtons() {
-        // TODO, connect the buttons to actions here in the controller
-    }
+    private void connectButtons() {
+        // Start & stop button
+        view.addStartStopListeners(
+                e -> model.startAll(),
+                e -> model.stopAll());
 
+        /* Division with Spinner max (100) is moved out of CarModel.
+        SoC, CarModel shouldn't know about things in CarView
+         */
+
+        view.addGasListener(e ->
+                model.gas(view.getGasAmount() / SPINNER_MAX));
+
+        view.addBrakeListener(e ->
+                model.brake(view.getGasAmount() / SPINNER_MAX));
+
+        view.addTurnListeners(
+                e -> model.turnLeft(),
+                e -> model.turnRight());
+
+        view.addTurboListeners(
+                e -> model.turboOn(),
+                e -> model.turboOff());
+    }
 }
