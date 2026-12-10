@@ -1,4 +1,5 @@
 import javax.swing.*;
+import javax.swing.plaf.BorderUIResource;
 import java.awt.*;
 import java.awt.event.ActionListener;
 
@@ -121,6 +122,11 @@ public class CarView extends JFrame implements ModelListener {
     // Current spinner value (0-100). The controller scales it.
     public int getGasAmount() {
         return (int) gasSpinner.getValue();
+    }
+
+    public void addControlPanel(JComponent panel) {
+        controlPanel.add(panel);
+        pack();
     }
 
     // Model changed -> redraw the cars

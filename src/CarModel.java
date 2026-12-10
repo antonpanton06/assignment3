@@ -6,20 +6,34 @@ public class CarModel {
 
     private final int width;
     private final int height;
-    private final int carSize;
+    private final int carWidth;
+    private final int carHeight;
+
+    private static final int MAX_CARS = 10;
 
     private final List<Car> cars = new ArrayList<>();
     private final List<ModelListener> listeners = new ArrayList<>();
 
+
+
     // Constructor
-    public CarModel(int width, int height, int carSize) {
+    public CarModel(int width, int height, int carWidth, int carHeight) {
         this.width = width;
         this.height = height;
-        this.carSize = carSize;
+        this.carWidth = carWidth;
+        this.carHeight = carHeight;
     }
 
     public void addCar(Car car) {
+        if (cars.size() >= MAX_CARS) return;
         cars.add(car);
+        notifyListeners();
+    }
+
+    public void removeCar() {
+        if (cars.isEmpty()) return;
+        cars.removeLast();
+        notifyListeners();
     }
 
     public List<Car> getCars() {
@@ -90,8 +104,8 @@ public class CarModel {
     }
 
     private void handleWalls(Car car) {
-        int maxX = width - carSize;
-        int maxY = height - carSize;
+        int maxX = width - carWidth;
+        int maxY = height - carHeight;
 
         boolean pastTop = car.getY() > maxY;
         boolean goingUp = car.getDirection() == Car.Direction.NORTH;

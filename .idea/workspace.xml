@@ -5,14 +5,21 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="40e99183-ca94-4cda-840a-383d0fc49f0f" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/src/CarApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/CarApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/CarController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/CarController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/CarModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/CarModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/AddRemoveController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/AddRemoveController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/CarFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/CarFactory.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
@@ -37,60 +44,60 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000016083357053" />
-      <entry key="S2" value="1.035611820516205" />
-      <entry key="S5" value="1.2634132825346724" />
-      <entry key="S10" value="1.5132380369133536" />
-      <entry key="S30" value="1.8006575837694228" />
-      <entry key="S60" value="1.9037828390303357" />
-      <entry key="M2" value="2.2411742654600886" />
-      <entry key="M5" value="7.186989012399696" />
-      <entry key="M10" value="22.574628065273586" />
-      <entry key="M15" value="38.55613707813173" />
-      <entry key="M30" value="75.1665544763567" />
-      <entry key="H1" value="113.8739617799877" />
-      <entry key="H2" value="145.7433577389421" />
-      <entry key="H4" value="167.65606471687704" />
-      <entry key="D1" value="190.70918747138953" />
-      <entry key="W1" value="195.22829647732422" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.000000000821101" />
+      <entry key="S10" value="1.000075787688487" />
+      <entry key="S30" value="1.1553327427977897" />
+      <entry key="S60" value="2.108581590171677" />
+      <entry key="M2" value="5.0339726299337455" />
+      <entry key="M5" value="15.688793287569426" />
+      <entry key="M10" value="28.207923450649375" />
+      <entry key="M15" value="38.809169722029274" />
+      <entry key="M30" value="71.24717189219123" />
+      <entry key="H1" value="127.88931235216438" />
+      <entry key="H2" value="207.80334861486085" />
+      <entry key="H4" value="291.11258269675403" />
+      <entry key="D1" value="411.8292390766413" />
+      <entry key="W1" value="440.02686480518213" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="4.670090377035568E-186" />
-      <entry key="S2" value="5.407006526528915E-47" />
-      <entry key="S5" value="4.757257165340837E-19" />
-      <entry key="S10" value="1.1233154097188126E-9" />
-      <entry key="S30" value="0.0021283729781136373" />
-      <entry key="S60" value="0.07974177459078151" />
-      <entry key="M2" value="0.4905155526647624" />
-      <entry key="M5" value="1.6467351696108559" />
-      <entry key="M10" value="3.117824908418581" />
-      <entry key="M15" value="4.184417590623921" />
-      <entry key="M30" value="5.945327146145578" />
-      <entry key="H1" value="7.2555199949122775" />
-      <entry key="H2" value="8.064270279072003" />
-      <entry key="H4" value="8.51492776438311" />
-      <entry key="D1" value="8.916641530029205" />
-      <entry key="W1" value="8.988028424123772" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="4.0399323203026784E-100" />
+      <entry key="S5" value="1.7685788402793213E-40" />
+      <entry key="S10" value="1.4655026909368827E-20" />
+      <entry key="S30" value="3.4922070461033617E-7" />
+      <entry key="S60" value="8.220700991244753E-4" />
+      <entry key="M2" value="0.040378645410436495" />
+      <entry key="M5" value="0.43536771999065443" />
+      <entry key="M10" value="1.3275772925252671" />
+      <entry key="M15" value="2.529011337441942" />
+      <entry key="M30" value="6.312668534787818" />
+      <entry key="H1" value="11.633344891016076" />
+      <entry key="H2" value="17.379298442925414" />
+      <entry key="H4" value="22.298193771597134" />
+      <entry key="D1" value="28.444248012042056" />
+      <entry key="W1" value="29.769690265463538" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.005336094752946856" />
-      <entry key="MS500" value="0.35111201865543934" />
-      <entry key="S2" value="0.7996747131369722" />
-      <entry key="S5" value="1.1462630149946638" />
-      <entry key="S10" value="1.4446309937818123" />
-      <entry key="S30" value="1.7761281798048407" />
-      <entry key="S60" value="1.967817364141546" />
-      <entry key="M2" value="2.7186384118896982" />
-      <entry key="M5" value="8.81777954370245" />
-      <entry key="M10" value="25.669796319768704" />
-      <entry key="M15" value="42.714265782648155" />
-      <entry key="M30" value="81.08453797915186" />
-      <entry key="H1" value="121.10797310005087" />
-      <entry key="H2" value="153.79377222241874" />
-      <entry key="H4" value="176.16306511795645" />
-      <entry key="D1" value="199.6243436522375" />
-      <entry key="W1" value="204.21610830239123" />
+      <entry key="MS100" value="0.7900413118633771" />
+      <entry key="MS500" value="0.9539595505475581" />
+      <entry key="S2" value="0.9882856515007326" />
+      <entry key="S5" value="0.9952976906326184" />
+      <entry key="S10" value="0.9977217405204336" />
+      <entry key="S30" value="1.1544329029334366" />
+      <entry key="S60" value="2.1067568898072127" />
+      <entry key="M2" value="5.059193070083185" />
+      <entry key="M5" value="16.087462363871325" />
+      <entry key="M10" value="29.496664114919287" />
+      <entry key="M15" value="41.29937649235369" />
+      <entry key="M30" value="77.52023652595878" />
+      <entry key="H1" value="139.4861892918082" />
+      <entry key="H2" value="225.1537314141268" />
+      <entry key="H4" value="313.39116540568267" />
+      <entry key="D1" value="440.2690477962542" />
+      <entry key="W1" value="469.79588311467785" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -102,22 +109,57 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;Task-2&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.CarApplication.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "Merging main",
+    "kotlin-language-version-configured": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "onboarding.tips.debug.path": "/Users/jenniferrunestig/Desktop/Java/assignment3/src/Main.java",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
   }
-}</component>
+}]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/.idea" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration default="true" type="tests" factoryName="Doctests">
+      <module name="assignment3" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
+      <option name="SCRIPT_NAME" value="" />
+      <option name="CLASS_NAME" value="" />
+      <option name="METHOD_NAME" value="" />
+      <option name="FOLDER_NAME" value="" />
+      <option name="TEST_TYPE" value="TEST_SCRIPT" />
+      <option name="PATTERN" value="" />
+      <option name="USE_PATTERN" value="false" />
+      <method v="2" />
+    </configuration>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
